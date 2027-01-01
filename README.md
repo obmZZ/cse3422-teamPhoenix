@@ -1,10 +1,10 @@
-# Product name
+# Qonnect
 
 Qonnect aims to bring previous examination questions, assignments, student solutions, corrections and faculty-verified answers into one organized space.
 
 | | |
 |---|---|
-| **Team** | Osama(@obmZZ), role Frontend Developer· Saimon(@Saimon-BsCse), role Database Developer· Khaled Mahmud Shihab(@5414a6), role Backend Developer|
+| **Team** | Osama(@obmZZ), role Team Lead· Saimon(@Saimon-BsCse), role Backend Developer· Shihab(@5414a6), Frontend Developer|
 | **Jira board** |  https://teamphoenix1.atlassian.net/jira/software/projects/KAN/boards/2 |
 | **Live app** | Added in Class 8 |
 | **Stack** | Frontend: … · Backend: … · Database: … · External API: … |
