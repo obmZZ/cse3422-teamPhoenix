@@ -46,3 +46,16 @@ obj/
 *.log
 *.sqlite
 *.db
+
+# Qonnect runtime data and tooling
+data/
+apps/api/data/
+uploads/
+apps/api/uploads/
+apps/web/dist/
+apps/api/dist/
+.vite/
+coverage/
+playwright-report/
+test-results/
+*.tsbuildinfo

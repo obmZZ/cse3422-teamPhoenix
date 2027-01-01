@@ -1,39 +1,74 @@
 # Qonnect
 
-Qonnect aims to bring previous examination questions, assignments, student solutions, corrections and faculty-verified answers into one organized space.
+**Connect Knowledge. Share Answers.**
+
+Qonnect brings previous examination questions, assignments, student solutions, corrections, and faculty-verified answers into one organized academic community for United International University (UIU) students.
 
 | | |
 |---|---|
-| **Team** | Osama(@obmZZ), role Team Lead· Saimon(@Saimon-BsCse), role Backend Developer· Shihab(@5414a6), Frontend Developer|
-| **Jira board** |  https://teamphoenix1.atlassian.net/jira/software/projects/KAN/boards/2 |
+| **Team** | Osama(@obmZZ), role Team Lead · Saimon(@Saimon-BsCse), role Backend Developer · Shihab(@5414a6), Frontend Developer |
+| **Jira board** | https://teamphoenix1.atlassian.net/jira/software/projects/KAN/boards/2 |
 | **Live app** | Added in Class 8 |
-| **Stack** | Frontend: … · Backend: … · Database: … · External API: … |
+| **Stack** | Frontend: React 18 + TypeScript + Vite + CSS Modules · Backend: Express 4 + TypeScript · Database: PostgreSQL 16 (or embedded PGlite locally) · External API: SMTP via Nodemailer with a durable encrypted email outbox |
 | **Course** | UIU CSE 3422 Software Engineering Laboratory |
 
 ## Run it locally
 
-List the exact steps a teammate needs on a fresh machine. From Class 8 this becomes one command.
+Requirements: **Node.js 22 LTS+** and **npm 10+**. PostgreSQL 16 is optional for local development (the zero-setup start uses embedded PGlite).
+
+From the repository root:
+
+```bash
+npm ci
+cp .env.example .env
+npm run seed        # applies migrations, seeds fictional demo data, generates demo illustrations
+npm run dev         # starts API on http://localhost:4000 and web on http://localhost:5173
+```
+
+Open <http://localhost:5173>. All seeded demo accounts use the password `QonnectDemo!24` (e.g. `admin@uiu.ac.bd`, `nusrat@uiu.ac.bd`).
+
+To run against local PostgreSQL instead, set `DATABASE_URL` in `.env` and run `npm run migrate` and `npm run seed` before `npm run dev`.
+
+> Windows PowerShell: use `npm.cmd` in place of `npm` if `npm.ps1` is blocked by the execution policy (or run `Set-ExecutionPolicy -Scope Process Bypass`).
+
+Full setup guide, demo accounts, environment variables, API overview, and deployment notes: [`README.QONNECT.md`](README.QONNECT.md).
 
 ## Run the tests
 
-The exact command(s).
+```bash
+npm run check       # typecheck + ESLint + Vitest integration suites + production build
+npm run test        # integration suites only
+```
+
+The test harness provisions a throwaway database, applies migrations, and seeds the demo community automatically; it never touches `data/pglite` or `uploads/`. Setting a non-empty shell `DATABASE_URL` runs the same suites against a disposable PostgreSQL database — this is what GitHub Actions does in [`.github/workflows/ci.yml`](.github/workflows/ci.yml).
+
+## Branches and individual contributions
+
+| Branch | Owner | Scope |
+|---|---|---|
+| `main` | Team lead merges | Complete runnable app + course starter documents; CI `verify` runs on every push and PR |
+| `osama-lead` | @obmZZ | Course starter docs, CODEOWNERS, process guides, setup docs, decisions and roadmap |
+| `saimon-backend` | @Saimon-BsCse | `apps/api/`, `scripts/`, `packages/shared/`, backend docs and tests |
+| `shihab-frontend` | @5414a6 | `apps/web/`, `packages/shared/`, design system, UI docs and screenshots |
+
+See [`CONTRIBUTING.md`](CONTRIBUTING.md) for the branching workflow and [`CODEOWNERS`](.github/CODEOWNERS) for automatic reviewer assignment. New day-to-day work is done on topic branches off `main`, merged only through reviewed pull requests.
 
 ## Project documents
 
 | Document | Where | Due |
 |---|---|---|
 | Team contract | [docs/team-contract.md](docs/team-contract.md) | Before Class 2 |
-| Specification | [docs/specification.md](docs/specification.md) | Draft before Class 3, tag `spec-v1` by Class 4 |
+| Specification | [docs/specification.md](docs/specification.md) (course template); implemented MVP spec in [docs/PRODUCT_SPEC.md](docs/PRODUCT_SPEC.md) | Draft before Class 3, tag `spec-v1` by Class 4 |
 | Proposal slides | `docs/proposal.pdf` | Before Class 4 |
-| Design document and ADRs | [docs/design.md](docs/design.md), [docs/adr/](docs/adr/) | Draft before Class 5, tag `design-v1` by Class 6 |
-| Test evidence | [docs/test-evidence.md](docs/test-evidence.md) | Class 6 onwards |
+| Design document and ADRs | [docs/design.md](docs/design.md), [docs/adr/](docs/adr/); implemented architecture in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) and [docs/DATABASE.md](docs/DATABASE.md) | Draft before Class 5, tag `design-v1` by Class 6 |
+| Test evidence | [docs/test-evidence.md](docs/test-evidence.md), [docs/TEST_PLAN.md](docs/TEST_PLAN.md) | Class 6 onwards |
 | API tests (Postman) | [api-tests/](api-tests/) | Class 7 onwards |
-| Usability report | [docs/usability.md](docs/usability.md) | Class 9 |
+| Usability report | [docs/usability.md](docs/usability.md), [docs/UI_UX_AUDIT.md](docs/UI_UX_AUDIT.md) | Class 9 |
 | Weekly status | [reports/](reports/) | Every week |
 
 ## AI use
 
-Say which AI tools the team used, for what, and how you checked the output. Every member must be able to explain every line they submitted.
+Per [docs/team-contract.md](docs/team-contract.md): disclose AI assistance in each pull request (which tool, for what purpose, and how the output was checked), and record the tools used here before submission. Every member must be able to explain every line they submit. Never paste secrets, keys, or personal data into an AI tool.
 
 ---
 
@@ -54,12 +89,3 @@ This starter gives you the **structure** only. You set up each engineering pract
 | CodeQL code scanning, `SECURITY.md`, private vulnerability reporting | Class 10 | Class 10 homework |
 
 **Rule:** don't add a practice before it has been shown in class, unless you already know how it works and can explain it in a viva. Adding something early is allowed, never required, and earns no extra marks. Milestones only check what has already been taught.
-
-## First steps (team lead; delete this section when done)
-
-1. On the template page click **Use this template → Create a new repository**. Owner: your own account. Visibility: **Public**. Name: `cse3422-` and your team name, in lowercase with hyphens (e.g. `cse3422-orbit`); you may rename it to your product name once your idea is approved.
-   - **Two repositories** (separate frontend and backend)? Create both from this template. Keep `docs/`, `reports/` and `api-tests/` only in the backend repository, delete them from the frontend one, and link the two READMEs to each other.
-   - **One app at the root?** Delete the `frontend/` and `backend/` folders.
-2. **Settings → Collaborators:** add every teammate and the instructor (**@Lazyb0y**).
-3. Fill in the table at the top of this README. Until your idea is approved, use your team name as the heading.
-4. Continue with the Class 1 homework sheet.

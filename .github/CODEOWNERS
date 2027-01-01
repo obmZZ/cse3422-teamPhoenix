@@ -1,0 +1,42 @@
+# Team Phoenix — role-based code ownership
+# Last matching rule wins. See https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-code-owners
+
+# Team lead: repo-wide defaults, release and process files
+/                               @obmZZ
+/.github/                       @obmZZ
+/README.md                      @obmZZ
+/README.QONNECT.md              @obmZZ
+/CHANGELOG.md                   @obmZZ
+/CONTRIBUTING.md                @obmZZ
+/eslint.config.mjs              @obmZZ
+/docs/team-contract.md          @obmZZ
+/reports/                       @obmZZ
+
+# Shared root configuration affects both backend and frontend
+/package.json                   @obmZZ @Saimon-BsCse @5414a6
+/package-lock.json              @obmZZ @Saimon-BsCse @5414a6
+/.env.example                   @Saimon-BsCse @5414a6
+
+# Backend lead — Saimon
+/apps/api/                      @Saimon-BsCse
+/scripts/                       @Saimon-BsCse
+/docs/API.md                    @Saimon-BsCse
+/docs/DATABASE.md               @Saimon-BsCse
+/docs/SECURITY.md               @Saimon-BsCse
+/docs/ARCHITECTURE.md           @Saimon-BsCse
+/docs/EMAIL_DELIVERY_AUDIT.md   @Saimon-BsCse
+/docs/EMAIL_DELIVERY_SETUP.md   @Saimon-BsCse
+/docs/OPTIMIZATION_LOG.md       @Saimon-BsCse
+/docs/TEST_PLAN.md              @Saimon-BsCse
+
+# Frontend lead — Shihab
+/apps/web/                      @5414a6
+/docs/DESIGN_SYSTEM.md          @5414a6
+/docs/PRODUCT_SPEC.md           @5414a6
+/docs/ROADMAP.md                @5414a6
+/docs/UI_UX_AUDIT.md            @5414a6
+/docs/UI_UX_IMPLEMENTATION_LOG.md @5414a6
+/docs/screenshots/              @5414a6
+
+# Shared TypeScript/Zod contract used by both apps: both engineers review
+/packages/shared/               @Saimon-BsCse @5414a6
