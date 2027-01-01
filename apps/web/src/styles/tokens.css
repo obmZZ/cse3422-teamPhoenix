@@ -1,0 +1,302 @@
+/* ─────────────────────────────────────────────────────────────────────────────
+   Qonnect design tokens
+   A warm, editorial palette built on United International University's core
+   colours (uiu.ac.bd theme variables): UIU Orange #F68B1F, Slate #2F4858,
+   Cream #FFFBF6, and Rust #994D33, with derived accessible tints. Tokens are
+   semantic so components never reach for one-off hex values. Every surface,
+   text, border, state, and overlay has a light and dark value. Contrast pairs
+   are documented in docs/DESIGN_SYSTEM.md.
+   ──────────────────────────────────────────────────────────────────────────── */
+:root,
+html[data-theme='light'] {
+  color-scheme: light;
+
+  --ink: #1d232b;
+  --ink-soft: #3b434c;
+  --ink-deep: #121820;
+  --paper: #f4f1ea;
+  --paper-deep: #ece7dc;
+  --surface: #fffdf8;
+  --surface-soft: #faf7f0;
+  --surface-raised: #ffffff;
+
+  /* Header and navigation chrome: UIU Cream with a warm hairline. */
+  --header-surface: #fffbf6;
+  --header-border: #eadcc9;
+  --header-shadow: 0 1px 0 rgb(29 35 43 / 4%), 0 10px 30px rgb(29 35 43 / 4%);
+  --brand-mark-bg: #2f4858;
+  --brand-mark-text: #fffbf6;
+
+  /* UIU Orange family: accessible burnt-orange for interactive text and
+     buttons; the official bright orange lives in the decorative gold slot. */
+  --accent: #ad4708;
+  --accent-deep: #8a3605;
+  --accent-soft: #fdf0e2;
+  --accent-line: #f0c497;
+  /* UIU Slate family for discussion accents. */
+  --sage: #2f4858;
+  --sage-soft: #e9f0f4;
+  --sage-line: #c4d3dd;
+  /* Official UIU Orange for rules, marks, and knowledge tags, paired with the
+     official UIU Rust text on the official Cream. */
+  --gold: #f68b1f;
+  --gold-soft: #fffbf6;
+  --gold-line: #f2cda6;
+  --gold-text: #994d33;
+
+  --text: var(--ink);
+  --text-muted: #5f6662;
+  --text-faint: #5c635f;
+  --border: #e1dcd1;
+  --border-strong: #cbc4b6;
+  --control-hover-border: #b8b09f;
+  --focus: #ad4708;
+  --focus-ring: rgb(173 71 8 / 16%);
+  --selection: #f8dcc2;
+
+  --success: #27654e;
+  --success-soft: #e8f1ec;
+  --success-line: #c5ddcf;
+  --success-fill: #dcece2;
+  --success-text: #3d5748;
+  --warning: #8d5c1f;
+  --warning-soft: #f6ecdc;
+  --warning-line: #e8d3b3;
+  --warning-text: #6f532e;
+  --danger: #a3403b;
+  --danger-soft: #f7e8e6;
+  --danger-line: #e8c5c2;
+  --danger-fill: #f2dedb;
+  --danger-text: #754441;
+  --danger-solid: #a3403b;
+  --danger-solid-hover: #8d3531;
+
+  --on-accent: #fffdf8;
+  --on-danger: #fffdf8;
+  --on-avatar: #fdfbf5;
+  --avatar-slate: #2f4858;
+  --avatar-clay: #994d33;
+  --avatar-sage: #485680;
+  --avatar-gold: #865994;
+
+  /* Always-dark editorial bands and cards. */
+  --contrast-surface: #121820;
+  --contrast-raised: #1a222c;
+  --contrast-text: #f4f1e8;
+  --contrast-muted: rgb(244 241 232 / 62%);
+  --contrast-faint: rgb(244 241 232 / 50%);
+  --contrast-gold: #f7b267;
+  --contrast-link: #f9bd7a;
+  --contrast-line: rgb(244 241 232 / 15%);
+  --contrast-line-soft: rgb(244 241 232 / 14%);
+
+  --cta-surface: #2f4858;
+  --cta-text: #f8f4ea;
+  --cta-gold: #ffc17d;
+  --cta-border: rgb(248 244 234 / 38%);
+  --cta-border-hover: rgb(248 244 234 / 65%);
+  --cta-hover: rgb(248 244 234 / 9%);
+
+  /* Inverted emphasis cards keep a dark, editorial treatment in light mode and
+     a raised charcoal treatment in dark mode. */
+  --emphasis-surface: #1d232b;
+  --emphasis-strong: #121820;
+  --emphasis-text: #fffdf8;
+  --emphasis-muted: rgb(255 253 248 / 62%);
+  --emphasis-link: #f8bd82;
+  --emphasis-gold: #f5b26b;
+
+  --toast-surface: #121820;
+  --toast-border: rgb(255 255 255 / 9%);
+  --toast-text: #f8f5ed;
+  --toast-icon: #f3b16d;
+  --toast-success: #8fc9ab;
+  --toast-danger: #e3a39f;
+  --toast-muted: rgb(248 245 237 / 68%);
+  --toast-faint: rgb(248 245 237 / 55%);
+  --toast-hover: rgb(255 255 255 / 8%);
+  --toast-close-hover: #ffffff;
+
+  --overlay: rgb(18 24 32 / 52%);
+  --image-scrim: rgb(18 24 32 / 62%);
+  --image-scrim-soft: rgb(18 24 32 / 52%);
+  --lightbox-surface: #0c1016;
+  --lightbox-text: #f6f2e9;
+  --lightbox-muted: rgb(246 242 233 / 68%);
+  --lightbox-faint: rgb(246 242 233 / 62%);
+  --lightbox-control: rgb(255 255 255 / 7%);
+  --lightbox-control-border: rgb(255 255 255 / 13%);
+  --lightbox-control-hover: rgb(255 255 255 / 14%);
+  --lightbox-button-text: #ffffff;
+  --skeleton-highlight: #f2eee5;
+
+  --font-serif: 'Newsreader Variable', 'Iowan Old Style', 'Palatino Linotype', Georgia, serif;
+  --font-sans: 'Inter Variable', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-bangla: 'Noto Sans Bengali Variable', 'Noto Sans Bengali', var(--font-sans);
+
+  --text-2xs: 0.6875rem;
+  --text-xs: 0.75rem;
+  --text-sm: 0.8125rem;
+  --text-base: 0.9375rem;
+  --text-md: 1.0625rem;
+  --text-lg: 1.25rem;
+  --text-xl: 1.5rem;
+  --text-2xl: 2rem;
+  --text-3xl: 2.75rem;
+  --text-4xl: 3.75rem;
+  --text-5xl: 5.25rem;
+
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-7: 2rem;
+  --space-8: 2.5rem;
+  --space-9: 3rem;
+  --space-10: 4rem;
+  --space-12: 6rem;
+
+  --radius-xs: 3px;
+  --radius-sm: 5px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-pill: 999px;
+
+  --shadow-xs: 0 1px 2px rgb(29 35 43 / 5%);
+  --shadow-sm: 0 2px 8px rgb(29 35 43 / 6%);
+  --shadow-md: 0 16px 48px rgb(29 35 43 / 12%);
+  --shadow-panel: 0 20px 60px rgb(29 35 43 / 7%);
+  --shadow-hero: 0 24px 70px rgb(29 35 43 / 9%);
+  --shadow-dialog: 0 32px 90px rgb(18 24 32 / 22%);
+
+  --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --transition: 160ms var(--ease);
+}
+
+/* ─────────────────────────────────────────────────────────────────────────────
+   Dark theme: warm charcoal and ink, never pure black or pure white. The
+   UIU accent families are recalibrated for dark surfaces while the paper and
+   ink neutrals stay unchanged.
+   ──────────────────────────────────────────────────────────────────────────── */
+html[data-theme='dark'] {
+  color-scheme: dark;
+
+  --ink: #ece7dc;
+  --ink-soft: #c6bfb3;
+  --ink-deep: #f5f0e5;
+  --paper: #14181d;
+  --paper-deep: #101317;
+  --surface: #1b2026;
+  --surface-soft: #222930;
+  --surface-raised: #272f37;
+
+  --header-surface: #181d23;
+  --header-border: #343e47;
+  --header-shadow: 0 1px 0 rgb(0 0 0 / 18%), 0 10px 30px rgb(0 0 0 / 26%);
+  --brand-mark-bg: #3c5668;
+  --brand-mark-text: #f5f0e5;
+
+  --accent: #ffb163;
+  --accent-deep: #ffc27d;
+  --accent-soft: #382616;
+  --accent-line: #6f4a26;
+  --sage: #a9c6d8;
+  --sage-soft: #1d2c35;
+  --sage-line: #3c5668;
+  --gold: #f68b1f;
+  --gold-soft: #3a2817;
+  --gold-line: #6b4824;
+  --gold-text: #ffc286;
+
+  --text: var(--ink);
+  --text-muted: #b7b1a5;
+  --text-faint: #a49e92;
+  --border: #313a42;
+  --border-strong: #4a555f;
+  --control-hover-border: #6e7b87;
+  --focus: #ffbe7d;
+  --focus-ring: rgb(255 177 99 / 26%);
+  --selection: #5b3b1e;
+
+  --success: #8ecbac;
+  --success-soft: #1c3027;
+  --success-line: #365c48;
+  --success-fill: #21382e;
+  --success-text: #a8d6bd;
+  --warning: #e2bb7d;
+  --warning-soft: #332919;
+  --warning-line: #5e4b2c;
+  --warning-text: #e6c99b;
+  --danger: #f0a29c;
+  --danger-soft: #3a2321;
+  --danger-line: #603c39;
+  --danger-fill: #452b28;
+  --danger-text: #f0bbb6;
+  --danger-solid: #a3403b;
+  --danger-solid-hover: #8d3531;
+
+  --on-accent: #1a1008;
+  --on-danger: #fffdf8;
+  --on-avatar: #fdfbf5;
+  --avatar-slate: #3d5a6e;
+  --avatar-clay: #a15237;
+  --avatar-sage: #526491;
+  --avatar-gold: #865994;
+
+  --contrast-surface: #0f1318;
+  --contrast-raised: #171d24;
+  --contrast-text: #f0ece2;
+  --contrast-muted: rgb(240 236 226 / 66%);
+  --contrast-faint: rgb(240 236 226 / 52%);
+  --contrast-gold: #ffc07a;
+  --contrast-link: #ffcb8f;
+  --contrast-line: rgb(240 236 226 / 16%);
+  --contrast-line-soft: rgb(240 236 226 / 15%);
+
+  --cta-surface: #1d2f3a;
+  --cta-text: #f0ece2;
+  --cta-gold: #ffc07a;
+  --cta-border: rgb(240 236 226 / 34%);
+  --cta-border-hover: rgb(240 236 226 / 62%);
+  --cta-hover: rgb(240 236 226 / 8%);
+
+  --emphasis-surface: #252d35;
+  --emphasis-strong: #2c353e;
+  --emphasis-text: #f2ede3;
+  --emphasis-muted: #c9c3b7;
+  --emphasis-link: #ffcb8f;
+  --emphasis-gold: #ffc07a;
+
+  --toast-surface: #252d35;
+  --toast-border: rgb(240 236 226 / 12%);
+  --toast-text: #f1ede4;
+  --toast-icon: #ffbe7d;
+  --toast-success: #9bd3b4;
+  --toast-danger: #f0b1ab;
+  --toast-muted: rgb(241 237 228 / 74%);
+  --toast-faint: rgb(241 237 228 / 62%);
+  --toast-hover: rgb(255 255 255 / 9%);
+  --toast-close-hover: #ffffff;
+
+  --overlay: rgb(4 7 10 / 68%);
+  --image-scrim: rgb(4 7 10 / 68%);
+  --image-scrim-soft: rgb(4 7 10 / 58%);
+  --lightbox-surface: #080b0f;
+  --lightbox-text: #f1ede4;
+  --lightbox-muted: rgb(241 237 228 / 70%);
+  --lightbox-faint: rgb(241 237 228 / 62%);
+  --lightbox-control: rgb(255 255 255 / 8%);
+  --lightbox-control-border: rgb(255 255 255 / 14%);
+  --lightbox-control-hover: rgb(255 255 255 / 15%);
+  --lightbox-button-text: #ffffff;
+  --skeleton-highlight: #2d353d;
+
+  --shadow-xs: 0 1px 2px rgb(0 0 0 / 35%);
+  --shadow-sm: 0 2px 8px rgb(0 0 0 / 32%);
+  --shadow-md: 0 16px 48px rgb(0 0 0 / 46%);
+  --shadow-panel: 0 20px 60px rgb(0 0 0 / 38%);
+  --shadow-hero: 0 24px 70px rgb(0 0 0 / 42%);
+  --shadow-dialog: 0 32px 90px rgb(0 0 0 / 58%);
+}

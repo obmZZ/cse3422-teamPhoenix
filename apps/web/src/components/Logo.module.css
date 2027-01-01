@@ -1,0 +1,62 @@
+.logo {
+  display: inline-flex;
+  align-items: baseline;
+  color: var(--ink);
+  font-family: var(--font-serif);
+  font-size: 1.65rem;
+  font-weight: 600;
+  letter-spacing: -0.035em;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.mark {
+  display: inline-grid;
+  place-items: center;
+  width: 1.35em;
+  height: 1.35em;
+  margin-right: 0.12em;
+  background: var(--brand-mark-bg);
+  border-radius: 4px;
+  color: var(--brand-mark-text);
+  font-size: 0.72em;
+  font-style: italic;
+  font-weight: 500;
+  letter-spacing: -0.06em;
+  line-height: 1;
+  transform: translateY(0.06em);
+}
+
+.word,
+.wordCompact {
+  font-style: normal;
+}
+
+.wordCompact {
+  display: none;
+}
+
+.dot {
+  color: var(--gold);
+  font-style: normal;
+}
+
+/* Decorative punctuation stays out of the DOM text so the visible wordmark
+   ("Qonnect") matches the link's accessible name ("Qonnect home"). */
+.dot::before {
+  content: '.';
+}
+
+@media (max-width: 430px) {
+  .logo {
+    font-size: 1.48rem;
+  }
+
+  .word {
+    display: none;
+  }
+
+  .wordCompact {
+    display: inline;
+  }
+}

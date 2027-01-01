@@ -1,0 +1,327 @@
+/* Settings is a set of deliberate forms rather than a wall of preferences.
+   The private record sits apart so it never looks like editable public data. */
+.page {
+  width: 100%;
+}
+
+.viewProfile {
+  display: inline-flex;
+  align-items: center;
+  height: 36px;
+  padding: 0 12px;
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  color: var(--ink);
+  font-size: var(--text-xs);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.viewProfile:hover {
+  background: var(--surface-soft);
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 290px;
+  gap: 30px;
+  align-items: start;
+}
+
+.main {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+}
+
+.card {
+  padding: 22px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+}
+
+.cardHead {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  padding-bottom: 16px;
+  margin-bottom: 17px;
+  border-bottom: 1px solid var(--border);
+}
+
+.cardIcon {
+  display: grid;
+  flex: 0 0 auto;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  background: var(--surface-soft);
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  color: var(--accent);
+}
+
+.cardTitle {
+  font-size: 1.4rem;
+  font-weight: 550;
+  line-height: 1.2;
+}
+
+.cardLede {
+  max-width: 580px;
+  margin-top: 3px;
+  color: var(--text-muted);
+  font-size: var(--text-xs);
+  line-height: 1.55;
+}
+
+.formGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 13px;
+  margin-top: 13px;
+}
+
+.card > :global(.ui_field) + :global(.ui_field) {
+  margin-top: 13px;
+}
+
+.handleWrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.handleWrap > span {
+  position: absolute;
+  left: 12px;
+  z-index: 1;
+  color: var(--text-faint);
+  font-size: var(--text-sm);
+}
+
+.handleWrap input {
+  padding-left: 27px;
+}
+
+.success {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  padding: 9px 11px;
+  margin-bottom: 12px;
+  background: var(--success-soft);
+  border: 1px solid var(--success-line);
+  border-radius: var(--radius-sm);
+  color: var(--success);
+  font-size: var(--text-xs);
+  line-height: 1.5;
+}
+
+.warning {
+  padding: 9px 11px;
+  margin-top: 12px;
+  background: var(--warning-soft);
+  border: 1px solid var(--warning-line);
+  border-radius: var(--radius-sm);
+  color: var(--warning);
+  font-size: var(--text-xs);
+  line-height: 1.55;
+}
+
+.warning button {
+  padding: 0;
+  background: transparent;
+  border: 0;
+  color: inherit;
+  font-size: inherit;
+  font-weight: 650;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.cardActions {
+  display: flex;
+  justify-content: flex-end;
+  padding-top: 15px;
+  margin-top: 16px;
+  border-top: 1px solid var(--border);
+}
+
+.saveButton {
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+  height: 38px;
+  padding: 0 14px;
+  background: var(--accent);
+  border: 1px solid var(--accent);
+  border-radius: var(--radius-sm);
+  color: var(--on-accent);
+  font-size: var(--text-xs);
+  font-weight: 650;
+}
+
+.saveButton:hover:not(:disabled) {
+  background: var(--accent-deep);
+}
+
+.saveButton:disabled {
+  opacity: 0.55;
+}
+
+.sessionRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.sessionTitle {
+  color: var(--ink);
+  font-size: var(--text-sm);
+  font-weight: 600;
+}
+
+.sessionMeta {
+  margin-top: 2px;
+  color: var(--text-faint);
+  font-size: var(--text-2xs);
+}
+
+.secondaryButton {
+  display: inline-flex;
+  align-items: center;
+  height: 34px;
+  padding: 0 11px;
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  color: var(--ink);
+  font-size: var(--text-2xs);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.secondaryButton:hover:not(:disabled) {
+  background: var(--surface-soft);
+}
+
+.secondaryButton:disabled {
+  opacity: 0.55;
+}
+
+.aside {
+  position: sticky;
+  top: 94px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.asideCard {
+  padding: 18px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+}
+
+.privateDetails {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 0;
+}
+
+.privateDetails > div {
+  padding-bottom: 9px;
+  border-bottom: 1px solid var(--border);
+}
+
+.privateDetails > div:last-child {
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+
+.privateDetails dt {
+  display: flex;
+  gap: 4px;
+  align-items: center;
+  color: var(--text-faint);
+  font-size: 0.6875rem;
+  font-weight: 550;
+  text-transform: capitalize;
+}
+
+.privateDetails dd {
+  margin: 2px 0 0;
+  color: var(--ink);
+  font-size: var(--text-2xs);
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.privateNote {
+  padding-top: 12px;
+  margin-top: 12px;
+  border-top: 1px solid var(--border);
+  color: var(--text-faint);
+  font-size: 0.6875rem;
+  line-height: 1.6;
+}
+
+.asideBody {
+  color: var(--text-muted);
+  font-size: var(--text-2xs);
+  line-height: 1.65;
+}
+
+.asideLink {
+  display: inline-block;
+  margin-top: 10px;
+  color: var(--accent);
+  font-size: var(--text-2xs);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+@media (max-width: 1000px) {
+  .layout {
+    display: block;
+  }
+
+  .aside {
+    position: static;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    margin-top: 18px;
+  }
+}
+
+@media (max-width: 620px) {
+  .card {
+    padding: 17px;
+  }
+
+  .formGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .cardActions {
+    justify-content: stretch;
+  }
+
+  .saveButton {
+    justify-content: center;
+    width: 100%;
+  }
+
+  .aside {
+    display: flex;
+  }
+}

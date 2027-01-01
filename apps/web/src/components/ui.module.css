@@ -1,0 +1,548 @@
+/* Shared primitives. Page modules compose these names with layout rules. */
+
+.avatar {
+  display: inline-grid;
+  flex: 0 0 auto;
+  place-items: center;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  color: var(--on-avatar);
+  font-family: var(--font-sans);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  line-height: 1;
+}
+
+.avatar_xs {
+  width: 24px;
+  height: 24px;
+  font-size: 9px;
+}
+
+.avatar_sm {
+  width: 33px;
+  height: 33px;
+  font-size: 11px;
+}
+
+.avatar_md {
+  width: 42px;
+  height: 42px;
+  font-size: 13px;
+}
+
+.avatar_lg {
+  width: 56px;
+  height: 56px;
+  font-size: 17px;
+}
+
+.avatar_xl {
+  width: 88px;
+  height: 88px;
+  font-size: 26px;
+}
+
+.toneSlate {
+  background: var(--avatar-slate);
+}
+
+.toneClay {
+  background: var(--avatar-clay);
+}
+
+.toneSage {
+  background: var(--avatar-sage);
+}
+
+.toneGold {
+  background: var(--avatar-gold);
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  width: fit-content;
+  padding: 2px 7px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-xs);
+  font-family: var(--font-sans);
+  font-size: var(--text-2xs);
+  font-weight: 600;
+  letter-spacing: 0.035em;
+  line-height: 1.5;
+  white-space: nowrap;
+}
+
+.badge_neutral {
+  border-color: var(--border);
+  background: var(--surface-soft);
+  color: var(--text-muted);
+}
+
+.badge_accent {
+  border-color: var(--accent-line);
+  background: var(--accent-soft);
+  color: var(--accent-deep);
+}
+
+.badge_success {
+  border-color: var(--success-line);
+  background: var(--success-soft);
+  color: var(--success);
+}
+
+.badge_warning {
+  border-color: var(--warning-line);
+  background: var(--warning-soft);
+  color: var(--warning);
+}
+
+.badge_danger {
+  border-color: var(--danger-line);
+  background: var(--danger-soft);
+  color: var(--danger);
+}
+
+.badge_gold {
+  border-color: var(--gold-line);
+  background: var(--gold-soft);
+  color: var(--gold-text);
+}
+
+.badge_ink {
+  background: var(--ink);
+  color: var(--surface);
+}
+
+.pageHeader {
+  display: flex;
+  gap: var(--space-6);
+  align-items: flex-end;
+  justify-content: space-between;
+  padding-bottom: var(--space-6);
+  margin-bottom: var(--space-6);
+  border-bottom: 1px solid var(--border);
+}
+
+.pageHeaderCopy {
+  max-width: 720px;
+}
+
+.eyebrow,
+.sectionLabel {
+  margin-bottom: 10px;
+  color: var(--accent);
+  font-family: var(--font-sans);
+  font-size: var(--text-2xs);
+  font-weight: 650;
+  letter-spacing: 0.12em;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+
+.pageTitle {
+  font-size: clamp(2.1rem, 1.5rem + 2.2vw, 3.35rem);
+  font-weight: 500;
+  letter-spacing: -0.025em;
+}
+
+.pageLede {
+  max-width: 610px;
+  margin-top: 14px;
+  color: var(--text-muted);
+  font-size: var(--text-md);
+  line-height: 1.6;
+}
+
+.pageActions {
+  display: flex;
+  flex: 0 0 auto;
+  gap: 10px;
+  align-items: center;
+  padding-bottom: 5px;
+}
+
+.sectionLabel {
+  margin-bottom: 14px;
+}
+
+/* Horizontal tab rows keep a real scroll affordance while tabs remain hidden. */
+.scrollTabs {
+  position: relative;
+  display: flex;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.scrollTabs > nav {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.scrollTabsNext {
+  flex: 0 0 auto;
+  align-self: center;
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  margin-left: 4px;
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-radius: 50%;
+  box-shadow: var(--shadow-xs);
+  color: var(--text-muted);
+  transition:
+    border-color var(--transition),
+    color var(--transition);
+}
+
+.scrollTabsNext:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.sectionLabelLight {
+  color: var(--contrast-gold);
+}
+
+/* ── Buttons ─────────────────────────────────────────────────────────────── */
+.button {
+  display: inline-flex;
+  gap: 7px;
+  align-items: center;
+  justify-content: center;
+  min-height: 40px;
+  padding: 9px 16px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  font-family: var(--font-sans);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  line-height: 1.2;
+  text-align: center;
+  transition:
+    background var(--transition),
+    border-color var(--transition),
+    color var(--transition),
+    transform var(--transition);
+}
+
+.button:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.button:disabled {
+  opacity: 0.52;
+}
+
+.buttonPrimary {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+.buttonPrimary:hover:not(:disabled) {
+  background: var(--accent-deep);
+}
+
+.buttonSecondary {
+  border-color: var(--border-strong);
+  background: transparent;
+  color: var(--ink);
+}
+
+.buttonSecondary:hover:not(:disabled) {
+  border-color: var(--ink-soft);
+  background: var(--surface-soft);
+}
+
+.buttonSmall {
+  min-height: 32px;
+  padding: 6px 11px;
+  font-size: var(--text-xs);
+}
+
+.textButton {
+  display: inline-flex;
+  gap: 4px;
+  align-items: center;
+  padding: 0;
+  background: none;
+  border: 0;
+  color: var(--accent);
+  font-size: inherit;
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, var(--accent) 35%, transparent);
+  text-underline-offset: 3px;
+}
+
+.textButton:hover {
+  text-decoration-color: currentColor;
+}
+
+/* ── Form primitives ─────────────────────────────────────────────────────── */
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.label {
+  color: var(--ink);
+  font-size: var(--text-sm);
+  font-weight: 600;
+}
+
+.hint {
+  color: var(--text-faint);
+  font-size: var(--text-xs);
+  line-height: 1.5;
+}
+
+.error {
+  color: var(--danger);
+  font-size: var(--text-xs);
+  line-height: 1.5;
+}
+
+.input,
+.textarea,
+.select {
+  width: 100%;
+  min-height: 42px;
+  padding: 9px 12px;
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  color: var(--ink);
+  font-size: var(--text-base);
+  line-height: 1.5;
+  transition:
+    border-color var(--transition),
+    box-shadow var(--transition),
+    background var(--transition);
+}
+
+.input::placeholder,
+.textarea::placeholder {
+  color: var(--text-faint);
+}
+
+.input:hover,
+.textarea:hover,
+.select:hover {
+  border-color: var(--control-hover-border);
+}
+
+.input:focus,
+.textarea:focus,
+.select:focus {
+  border-color: var(--accent);
+  outline: none;
+  box-shadow: 0 0 0 3px var(--focus-ring);
+}
+
+.textarea {
+  min-height: 140px;
+  resize: vertical;
+}
+
+.select {
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg width='12' height='8' viewBox='0 0 12 8' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 1.5L6 6.5L11 1.5' stroke='%2368706F' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  padding-right: 34px;
+}
+
+.formError {
+  padding: 10px 12px;
+  background: var(--danger-soft);
+  border: 1px solid var(--danger-line);
+  border-radius: var(--radius-sm);
+  color: var(--danger);
+  font-size: var(--text-sm);
+  line-height: 1.5;
+}
+
+/* ── Author line ─────────────────────────────────────────────────────────── */
+.authorLine {
+  display: inline-flex;
+  gap: 9px;
+  align-items: center;
+  min-width: 0;
+}
+
+.authorText {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.authorNameRow {
+  display: flex;
+  gap: 7px;
+  align-items: center;
+  min-width: 0;
+}
+
+.authorLink {
+  display: inline-block;
+  min-width: 0;
+  min-height: 24px;
+  overflow: hidden;
+  color: var(--ink);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  line-height: 24px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  vertical-align: middle;
+}
+
+a.authorLink:hover {
+  color: var(--accent);
+}
+
+.authorMeta {
+  color: var(--text-faint);
+  font-size: var(--text-xs);
+  line-height: 1.45;
+}
+
+/* ── Feedback states ─────────────────────────────────────────────────────── */
+.spinnerWrap {
+  display: inline-grid;
+  place-items: center;
+  padding: 10px;
+}
+
+.spinner {
+  width: 22px;
+  height: 22px;
+  border: 2px solid var(--border);
+  border-top-color: var(--accent);
+  border-radius: 50%;
+  animation: spin 700ms linear infinite;
+}
+
+.empty {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 48px 32px;
+  background: var(--surface);
+  border: 1px dashed var(--border-strong);
+  border-radius: var(--radius-md);
+}
+
+.emptyMark {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  margin-bottom: 18px;
+  background: var(--surface-soft);
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  color: var(--text-muted);
+}
+
+.emptyTitle {
+  font-size: 1.5rem;
+  font-weight: 550;
+}
+
+.emptyBody {
+  max-width: 420px;
+  margin-top: 8px;
+  color: var(--text-muted);
+  font-size: var(--text-sm);
+  line-height: 1.6;
+}
+
+.empty .button {
+  margin-top: 18px;
+}
+
+.errorState {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  padding: 18px;
+  background: var(--danger-soft);
+  border: 1px solid var(--danger-line);
+  border-radius: var(--radius-sm);
+  color: var(--danger);
+}
+
+.errorTitle {
+  font-size: var(--text-sm);
+  font-weight: 650;
+}
+
+.errorBody {
+  margin-top: 3px;
+  color: var(--danger-text);
+  font-size: var(--text-xs);
+  line-height: 1.5;
+}
+
+.errorState .textButton {
+  margin-top: 8px;
+  color: var(--danger);
+  font-size: var(--text-xs);
+}
+
+.skeleton {
+  width: 100%;
+  background: linear-gradient(
+    90deg,
+    var(--surface-soft) 25%,
+    var(--skeleton-highlight) 37%,
+    var(--surface-soft) 63%
+  );
+  background-size: 400% 100%;
+  border-radius: var(--radius-sm);
+  animation: shimmer 1.4s ease infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: 100% 50%;
+  }
+
+  100% {
+    background-position: 0 50%;
+  }
+}
+
+@media (max-width: 720px) {
+  .pageHeader {
+    display: block;
+  }
+
+  .pageActions {
+    margin-top: 18px;
+    padding-bottom: 0;
+  }
+
+  .pageTitle {
+    font-size: 2.25rem;
+  }
+}
+
+/* Native select chevrons need a lighter stroke for dark surfaces. */
+html[data-theme='dark'] .select {
+  background-image: url("data:image/svg+xml,%3Csvg width='12' height='8' viewBox='0 0 12 8' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 1.5L6 6.5L11 1.5' stroke='%23b7b1a5' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E");
+}
