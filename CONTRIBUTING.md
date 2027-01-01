@@ -15,8 +15,8 @@ Roles say who leads an area, not who does all of it. Everyone writes code. Owner
 ## Branching workflow
 
 1. `main` is the course starter and release branch. **Do not push directly to `main`.**
-2. Each role branch is based on `main` + a shared tooling commit (`28c4138`) and contains **only that role's work**, so the branch history is a clear record of individual contribution:
-   - `osama-lead`: the course starter from `main` (README, team contract, specification, ADRs, reports), CODEOWNERS, PR/CI workflow, CONTRIBUTING, setup docs, project decisions and roadmap. The starter files are kept only on this branch, not on the backend/frontend branches.
+2. Each role branch is based directly on `main` and adds **only that role's files** on top of the unchanged course starter, so the branch history is a clear record of individual contribution and all three branches merge into `main` with no conflicts in any order:
+   - `osama-lead`: CODEOWNERS, PR/CI workflow, CONTRIBUTING, setup docs, project decisions and roadmap, plus updates to the starter READMEs and shared root tooling.
    - `saimon-backend`: `apps/api/`, `scripts/`, `packages/shared/`, backend docs and tests.
    - `shihab-frontend`: `apps/web/`, `packages/shared/`, design system, UI docs and screenshots.
    - `packages/shared/` appears on both engineering branches because both apps import it; both engineers review changes to it.
