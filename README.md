@@ -8,7 +8,7 @@ Qonnect brings previous examination questions, assignments, student solutions, c
 |---|---|
 | **Team** | Osama(@obmZZ), role Team Lead · Saimon(@Saimon-BsCse), role Backend Developer · Shihab(@5414a6), Frontend Developer |
 | **Jira board** | https://teamphoenix1.atlassian.net/jira/software/projects/KAN/boards/2 |
-| **Live app** | Added in Class 8 |
+| **Live app** | (http://localhost:5173/) |
 | **Stack** | Frontend: React 18 + TypeScript + Vite + CSS Modules · Backend: Express 4 + TypeScript · Database: PostgreSQL 16 (or embedded PGlite locally) · External API: SMTP via Nodemailer with a durable encrypted email outbox |
 | **Course** | UIU CSE 3422 Software Engineering Laboratory |
 
