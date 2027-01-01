@@ -56,7 +56,34 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      # npm run check provisions a fresh schema and seeds the demo community
-      # (including generated illustrations) inside the test harness itself.
-      - name: Run release checks
+      # On the complete app (main, or after all role branches are merged) run
+      # the full release check. A single role branch only contains its own
+      # workspace, so verify what is present without failing on absent apps.
+      - name: Run release checks (complete app)
+        if: hashFiles('apps/api/package.json') != '' && hashFiles('apps/web/package.json') != ''
         run: npm run check
+
+      - name: Run checks for available workspaces (role branch)
+        if: hashFiles('apps/api/package.json') == '' || hashFiles('apps/web/package.json') == ''
+        shell: bash
+        run: |
+          set -euo pipefail
+          lint_paths=()
+          [ -d packages/shared/src ] && lint_paths+=(packages/shared/src)
+          [ -d apps/api/src ] && lint_paths+=(apps/api/src apps/api/tests)
+          [ -d apps/web/src ] && lint_paths+=(apps/web/src)
+          if [ ${#lint_paths[@]} -gt 0 ]; then
+            npx eslint "${lint_paths[@]}" --max-warnings=0
+          fi
+          # The test harness provisions a fresh schema, seeds the demo community
+          # and generates demo illustrations inside its own temporary paths.
+          if [ -f apps/api/package.json ]; then
+            npm run typecheck -w @qonnect/api
+            npm run test -w @qonnect/api
+            npm run build -w @qonnect/api
+          fi
+          if [ -f apps/web/package.json ]; then
+            npm run typecheck -w @qonnect/web
+            npm run build -w @qonnect/web
+          fi
+          echo "Checks complete for the workspaces present on this branch."
