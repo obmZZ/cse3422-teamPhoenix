@@ -1,0 +1,278 @@
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 17px;
+}
+
+.fields {
+  display: flex;
+  flex-direction: column;
+  gap: 17px;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 13px;
+}
+
+/*
+ * Paired fields share one label/control rhythm. Guidance for the pair sits
+ * below the row so a hint on one field cannot push its control out of line.
+ */
+.fieldGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.rowHint {
+  color: var(--text-faint);
+  font-size: var(--text-xs);
+  line-height: 1.5;
+}
+
+.actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 3px;
+}
+
+.buttonPrimary,
+.buttonSecondary {
+  display: inline-flex;
+  gap: 7px;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 44px;
+  border-radius: var(--radius-sm);
+  font-size: var(--text-sm);
+  font-weight: 650;
+  transition:
+    background var(--transition),
+    border-color var(--transition);
+}
+
+.buttonPrimary {
+  background: var(--accent);
+  border: 1px solid var(--accent);
+  color: var(--on-accent);
+}
+
+.buttonPrimary:hover:not(:disabled) {
+  background: var(--accent-deep);
+}
+
+.buttonSecondary {
+  background: transparent;
+  border: 1px solid var(--border-strong);
+  color: var(--ink);
+}
+
+.buttonSecondary:hover:not(:disabled) {
+  background: var(--surface-soft);
+}
+
+.buttonPrimary:disabled,
+.buttonSecondary:disabled {
+  opacity: 0.55;
+}
+
+.alert {
+  padding: 10px 12px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  font-size: var(--text-xs);
+  line-height: 1.55;
+}
+
+.alertError {
+  background: var(--danger-soft);
+  border-color: var(--danger-line);
+  color: var(--danger);
+}
+
+.alertInfo {
+  background: var(--accent-soft);
+  border-color: var(--accent-line);
+  color: var(--accent-deep);
+}
+
+.alertWarning {
+  background: var(--warning-soft);
+  border-color: var(--warning-line);
+  color: var(--warning);
+}
+
+.alert a,
+.inlineLink {
+  color: inherit;
+  font-weight: 650;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.hintLine {
+  color: var(--text-faint);
+  font-size: var(--text-2xs);
+  line-height: 1.55;
+}
+
+.metaRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  align-items: center;
+  justify-content: space-between;
+  color: var(--text-muted);
+  font-size: var(--text-xs);
+}
+
+.metaRow a,
+.metaRow button {
+  padding: 0;
+  background: transparent;
+  border: 0;
+  color: var(--accent);
+  font-size: inherit;
+  font-weight: 600;
+}
+
+.metaRow a:hover,
+.metaRow button:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.checkbox {
+  display: flex;
+  gap: 9px;
+  align-items: flex-start;
+  color: var(--text-muted);
+  font-size: var(--text-xs);
+  line-height: 1.55;
+}
+
+.checkbox input {
+  width: 15px;
+  height: 15px;
+  margin-top: 2px;
+  accent-color: var(--accent);
+}
+
+.passwordWrap {
+  position: relative;
+}
+
+.passwordWrap input {
+  padding-right: 42px;
+}
+
+.eye {
+  position: absolute;
+  top: 50%;
+  right: 4px;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  transform: translateY(-50%);
+  background: transparent;
+  border: 0;
+  border-radius: var(--radius-xs);
+  color: var(--text-faint);
+}
+
+.eye:hover {
+  background: var(--surface-soft);
+  color: var(--ink);
+}
+
+.steps {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 24px;
+}
+
+.step {
+  flex: 1;
+  padding-top: 8px;
+  border-top: 2px solid var(--border);
+  color: var(--text-faint);
+  font-size: 0.6875rem;
+  font-weight: 550;
+  line-height: 1.4;
+}
+
+.stepActive {
+  border-top-color: var(--accent);
+  color: var(--ink);
+}
+
+.successPanel {
+  padding: 22px;
+  background: var(--success-soft);
+  border: 1px solid var(--success-line);
+  border-radius: var(--radius-md);
+}
+
+.successIcon {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  margin-bottom: 14px;
+  background: var(--surface);
+  border: 1px solid var(--success-line);
+  border-radius: 50%;
+  color: var(--success);
+}
+
+.successTitle {
+  font-family: var(--font-serif);
+  font-size: 1.4rem;
+  font-weight: 550;
+  line-height: 1.25;
+}
+
+.successBody {
+  margin-top: 8px;
+  color: var(--text-muted);
+  font-size: var(--text-sm);
+  line-height: 1.6;
+}
+
+.devBox {
+  padding: 11px 12px;
+  margin-top: 15px;
+  background: var(--surface);
+  border: 1px dashed var(--border-strong);
+  border-radius: var(--radius-sm);
+  font-size: var(--text-2xs);
+  line-height: 1.55;
+}
+
+.devBox strong {
+  display: block;
+  margin-bottom: 3px;
+  color: var(--warning);
+  font-size: 0.6875rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.devBox a {
+  color: var(--accent);
+  overflow-wrap: anywhere;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+@media (max-width: 520px) {
+  .row {
+    grid-template-columns: 1fr;
+  }
+}
