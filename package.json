@@ -40,6 +40,6 @@
     "@types/express-serve-static-core": "^4.19.6"
   },
   "engines": {
-    "node": ">=20.11"
+    "node": ">=22"
   }
 }

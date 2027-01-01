@@ -1,7 +1,10 @@
 # Backend
 
-Put the backend app here (Spring Boot, Express/NestJS, Django/FastAPI, Laravel, ASP.NET Core, …), created with its official tool so it has its own build file (`pom.xml`, `build.gradle`, `package.json`, `requirements.txt` or `pyproject.toml`, `composer.json`, or a `.sln`). From Class 7, your CI workflow builds and tests it on every pull request.
+This repository uses a single app at the root, so the Express + TypeScript backend lives in [`apps/api/`](../apps/api/) and the shared Zod contracts in [`packages/shared/`](../packages/shared/).
 
-Database migrations live with the backend code (Flyway, Prisma, Django or Laravel migrations, EF Core, …).
+- Migrations: `apps/api/migrations/`
+- Seed and demo illustrations: `apps/api/src/db/`
+- Integration tests: `apps/api/tests/` (run with `npm run test` or `npm run check` from the root)
+- API documentation: [`docs/API.md`](../docs/API.md), [`docs/DATABASE.md`](../docs/DATABASE.md)
 
-Using two repositories, or one app at the root? Delete this folder.
+Owned by @Saimon-BsCse (see [CODEOWNERS](../.github/CODEOWNERS)).

@@ -24,7 +24,7 @@ No engagement numbers, testimonials, or admin metrics in the UI are invented. Th
 
 ### Requirements
 
-- Node.js **20.11+** (Node 22 LTS recommended)
+- Node.js **22 LTS+** (Vitest 5's reporter requires `Map.groupBy`, available from Node 22)
 - npm **10+**
 - Optional: PostgreSQL **14+** for the production-like local setup
 - Linux/macOS, or Windows with WSL2
